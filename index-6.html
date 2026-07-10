@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nasir Plumber — Jogeshwari West, Mumbai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue: #2B6EF2;
+    --blue-light: #5B94FF;
+    --teal: #00C2B8;
+    --amber: #FFA53E;
+    --ink: #10233F;
+    --slate: #55677E;
+    --bg: #F5F8FF;
+    --card: #FFFFFF;
+    --line: rgba(16,35,63,0.08);
+    --ok-green: #1BAA6B;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{ font-family:'Archivo', sans-serif; font-weight:800; letter-spacing:-0.01em; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  img{max-width:100%; display:block;}
+  .wrap{ max-width:1140px; margin:0 auto; padding:0 24px; }
+  :focus-visible{ outline: 3px solid var(--amber); outline-offset:2px; }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1140px; margin:0 auto; position:relative; }
+  .brand{ display:flex; align-items:center; gap:10px; color:var(--ink); font-family:'Archivo'; font-weight:800; font-size:1.15rem; }
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px;
+    background:linear-gradient(145deg, var(--blue), var(--teal));
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'Archivo'; font-weight:900; font-size:0.95rem;
+    box-shadow:0 6px 14px rgba(43,110,242,0.35);
+    transform-style:preserve-3d;
+    transition:transform .3s ease;
+  }
+  .brand:hover .brand-mark{ transform:rotateY(20deg) rotateX(10deg); }
+  nav.links{ display:flex; gap:28px; align-items:center;}
+  nav.links a{ color:var(--slate); font-size:0.92rem; font-weight:600; padding:6px 2px; border-bottom:2px solid transparent; transition:border-color .15s, color .15s; }
+  nav.links a:hover{ color:var(--ink); border-color:var(--amber); }
+  .nav-cta{
+    background:linear-gradient(135deg, var(--blue), var(--teal)); color:#fff !important;
+    padding:11px 20px; border-radius:100px; font-weight:700 !important; border-bottom:none !important;
+    box-shadow:0 8px 20px rgba(43,110,242,0.28);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 12px 24px rgba(43,110,242,0.36); }
+  .menu-toggle-input{ display:none; }
+  .menu-btn{
+    display:none; cursor:pointer; z-index:60; line-height:1; padding:10px 12px;
+    min-width:44px; min-height:44px; align-items:center; justify-content:center;
+    -webkit-tap-highlight-color: rgba(43,110,242,0.2); touch-action: manipulation;
+  }
+  .menu-btn::before{ content:'☰'; font-size:1.7rem; color:var(--ink); }
+  .menu-toggle-input:checked ~ .menu-btn::before{ content:'✕'; }
+  @media (max-width:860px){
+    nav.links{
+      display:none; position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; align-items:stretch; gap:0;
+      background:#fff; border-bottom:1px solid var(--line);
+      box-shadow:0 16px 30px rgba(16,35,63,0.12);
+      padding:8px 24px 20px;
+    }
+    .menu-toggle-input:checked ~ nav.links{ display:flex; }
+    nav.links a{ padding:14px 4px; border-bottom:1px solid var(--line); }
+    nav.links a.nav-cta{ text-align:center; margin-top:12px; border-bottom:none; }
+    .menu-btn{ display:flex; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:70px 0 60px;
+    overflow:hidden;
+    background:radial-gradient(circle at 15% 20%, rgba(43,110,242,0.10), transparent 45%),
+               radial-gradient(circle at 85% 15%, rgba(0,194,184,0.14), transparent 45%),
+               var(--bg);
+  }
+  .hero{ perspective:1400px; }
+  .blob{
+    position:absolute; border-radius:32%; filter:blur(1px);
+    animation:float 7s ease-in-out infinite;
+    opacity:0.85;
+    box-shadow:0 20px 40px rgba(16,35,63,0.25);
+  }
+  .blob1{ width:110px; height:110px; background:linear-gradient(135deg,var(--teal),var(--blue-light)); top:10%; right:6%; animation-delay:0s; animation-duration:8s;}
+  .blob2{ width:66px; height:66px; background:linear-gradient(135deg,var(--amber),#FFD79E); bottom:16%; right:22%; animation-delay:1.4s; animation-duration:6.5s;}
+  .blob3{ width:44px; height:44px; background:linear-gradient(135deg,var(--blue),var(--teal)); top:50%; right:2%; animation-delay:2.6s; animation-duration:9s;}
+  .blob4{ width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,#fff,var(--teal)); top:28%; left:4%; animation-delay:0.8s; animation-duration:7.5s; opacity:0.6;}
+  .blob5{ width:80px; height:80px; border-radius:50%; border:6px solid var(--amber); background:transparent; top:70%; left:10%; animation-delay:2s; animation-duration:10s; box-shadow:none; opacity:0.5;}
+  .blob6{ width:20px; height:20px; background:var(--blue); top:8%; left:30%; animation-delay:3.2s; animation-duration:6s; opacity:0.55;}
+  @keyframes float{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg) rotateY(0deg); }
+    25%{ transform:translateY(-26px) translateX(14px) rotate(90deg) rotateY(90deg); }
+    50%{ transform:translateY(-8px) translateX(-10px) rotate(180deg) rotateY(180deg); }
+    75%{ transform:translateY(18px) translateX(10px) rotate(270deg) rotateY(270deg); }
+    100%{ transform:translateY(0) translateX(0) rotate(360deg) rotateY(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce){ .blob{ animation:none; } }
+
+  .ticket{ max-width:1140px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.25fr 0.9fr; gap:40px; align-items:center; position:relative; z-index:2;}
+  .badge-open{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(27,170,107,0.1); border:1px solid var(--ok-green);
+    color:#128f57; padding:6px 14px; border-radius:100px;
+    font-family:'IBM Plex Mono'; font-size:0.78rem; letter-spacing:0.04em;
+    margin-bottom:20px;
+  }
+  .badge-open::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--ok-green); box-shadow:0 0 0 3px rgba(27,170,107,0.2);}
+  .hero h1{ font-size:clamp(2.2rem, 5vw, 3.5rem); line-height:1.06; margin-bottom:18px; color:var(--ink); }
+  .hero h1 span{ background:linear-gradient(120deg, var(--blue), var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p.lead{ font-size:1.05rem; color:var(--slate); max-width:46ch; margin-bottom:28px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{ display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:100px; font-weight:700; font-size:0.95rem; cursor:pointer; border:none; transition:transform .18s ease, box-shadow .18s ease; }
+  .btn-primary{ background:linear-gradient(135deg, var(--blue), var(--teal)); color:#fff; box-shadow:0 10px 24px rgba(43,110,242,0.3); }
+  .btn-primary:hover{ transform:translateY(-3px) scale(1.02); box-shadow:0 14px 30px rgba(43,110,242,0.4); }
+  .btn-outline{ background:#fff; color:var(--ink); border:1.5px solid var(--line); box-shadow:0 4px 12px rgba(16,35,63,0.06); }
+  .btn-outline:hover{ transform:translateY(-3px); border-color:var(--blue); }
+
+  .rating-card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px;
+    box-shadow:0 20px 50px rgba(16,35,63,0.10);
+    transform-style:preserve-3d; transition:transform .25s ease, box-shadow .25s ease;
+    perspective:800px;
+  }
+  .rating-card:hover{ box-shadow:0 28px 60px rgba(16,35,63,0.16); }
+  .rating-top{ display:flex; align-items:baseline; gap:10px; margin-bottom:4px; }
+  .rating-num{ font-family:'Archivo'; font-size:2.6rem; font-weight:900; background:linear-gradient(120deg,var(--blue),var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .stars{ color:var(--amber); font-size:1.1rem; letter-spacing:2px; }
+  .rating-sub{ color:var(--slate); font-size:0.88rem; margin-bottom:18px; }
+  .rating-bars{ display:flex; flex-direction:column; gap:6px; margin-bottom:20px; }
+  .bar-row{ display:flex; align-items:center; gap:8px; font-size:0.75rem; color:var(--slate); }
+  .bar-row .track{ flex:1; height:6px; background:var(--bg); border-radius:4px; overflow:hidden; }
+  .bar-row .fill{ height:100%; background:linear-gradient(90deg,var(--blue),var(--teal)); }
+  .rating-quote{ font-size:0.88rem; color:var(--ink); font-style:italic; border-left:3px solid var(--teal); padding-left:12px; }
+  .rating-contact{ margin-top:20px; padding-top:18px; border-top:1px solid var(--line); font-size:0.85rem; color:var(--slate); display:flex; flex-direction:column; gap:6px;}
+  .rating-contact strong{ color:var(--ink); }
+
+  /* ---------- SECTION SHARED ---------- */
+  .section{ padding:72px 0; }
+  .section-head{ max-width:600px; margin-bottom:44px; }
+  .eyebrow{ font-family:'IBM Plex Mono'; font-size:0.78rem; letter-spacing:0.08em; color:var(--teal); text-transform:uppercase; margin-bottom:10px; display:block; }
+  .section-head h2{ font-size:clamp(1.6rem,3vw,2.2rem); color:var(--ink); margin-bottom:12px; }
+  .section-head p{ color:var(--slate); }
+
+  /* ---------- BOOKING (moved to top) ---------- */
+  .booking-section{ background:var(--card); position:relative; }
+  .booking-wrap{ display:grid; grid-template-columns:1fr 1.05fr; gap:48px; align-items:start; }
+  .booking-info h2{ color:var(--ink); font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:14px; }
+  .booking-info p{ color:var(--slate); margin-bottom:22px; }
+  .info-line{ display:flex; gap:12px; padding:14px 0; border-top:1px solid var(--line); font-size:0.9rem; }
+  .info-line:last-child{ border-bottom:1px solid var(--line); }
+  .info-line .k{ font-family:'IBM Plex Mono'; color:var(--teal); min-width:110px; font-size:0.78rem; padding-top:2px; }
+
+  form.booking-form{
+    background:linear-gradient(180deg,#ffffff,#F8FBFF);
+    border:1px solid var(--line); border-radius:20px; padding:32px;
+    box-shadow:0 24px 60px rgba(16,35,63,0.10);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  form.booking-form:hover{ transform:translateY(-4px); box-shadow:0 30px 70px rgba(16,35,63,0.14); }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:0.82rem; font-weight:600; color:var(--ink); margin-bottom:6px; }
+  .field input, .field select, .field textarea{
+    width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px;
+    font-family:'Inter'; font-size:0.92rem; background:var(--bg); color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .field textarea{ min-height:100px; resize:vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--blue); outline:none; box-shadow:0 0 0 4px rgba(43,110,242,0.12); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .form-msg{ margin-top:14px; padding:12px 14px; border-radius:10px; font-size:0.88rem; display:none; }
+  .form-msg.ok{ background:rgba(27,170,107,0.1); color:#128f57; display:block; border:1px solid var(--ok-green); }
+  .form-msg.err{ background:rgba(220,60,60,0.08); color:#c23c3c; display:block; border:1px solid #dc6a6a; }
+
+  /* ---------- 3D TILT CARDS (services / why / reviews) ---------- */
+  .tilt-card{ transform-style:preserve-3d; transition:transform .15s ease, box-shadow .15s ease; will-change:transform; }
+
+  .services-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; perspective:1000px; }
+  .service-cell{
+    background:var(--card); padding:26px 22px; border-radius:16px; border:1px solid var(--line);
+    box-shadow:0 8px 22px rgba(16,35,63,0.06);
+  }
+  .service-cell:hover{ box-shadow:0 20px 40px rgba(16,35,63,0.14); }
+  .service-cell .fit{
+    width:38px; height:38px; border-radius:11px;
+    background:linear-gradient(145deg, var(--blue), var(--teal));
+    display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+    color:#fff; font-family:'IBM Plex Mono'; font-weight:600; font-size:0.75rem;
+    box-shadow:0 8px 16px rgba(43,110,242,0.25);
+  }
+  .service-cell h3{ font-family:'Inter'; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .service-cell p{ font-size:0.85rem; color:var(--slate); }
+
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; perspective:1000px; }
+  .why-card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:0 8px 22px rgba(16,35,63,0.06); }
+  .why-card:hover{ box-shadow:0 20px 40px rgba(16,35,63,0.14); }
+  .why-card .num{ font-family:'IBM Plex Mono'; color:var(--teal); font-size:0.8rem; margin-bottom:10px; }
+  .why-card h3{ font-family:'Inter'; font-weight:700; font-size:1.05rem; color:var(--ink); margin-bottom:8px; }
+  .why-card p{ font-size:0.88rem; color:var(--slate); }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-band{ background:linear-gradient(135deg, #0F2A5C, #0B7C86); color:#fff; position:relative; overflow:hidden;}
+  .reviews-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; perspective:1000px; position:relative; z-index:2;}
+  .review-card{ background:rgba(255,255,255,0.08); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.15); border-radius:16px; padding:24px; }
+  .review-card:hover{ box-shadow:0 20px 40px rgba(0,0,0,0.25); }
+  .review-card .stars{ margin-bottom:12px; color:var(--amber); }
+  .review-card p{ font-size:0.92rem; color:rgba(255,255,255,0.92); font-style:italic; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--ink); color:rgba(255,255,255,0.7); padding:40px 0; font-size:0.85rem; }
+  .footer-grid{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; align-items:center; }
+  .footer-grid a.admin-link{ color:rgba(255,255,255,0.5); border-bottom:1px dotted rgba(255,255,255,0.3); }
+
+  /* ---------- ADMIN ---------- */
+  #admin-view{ display:none; min-height:100vh; background:var(--bg); }
+  .admin-topbar{ background:var(--ink); color:#fff; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .admin-topbar .brand{ font-family:'Archivo'; font-weight:800; color:#fff; }
+  .admin-topbar button{ background:transparent; border:1px solid rgba(255,255,255,0.3); color:#fff; padding:8px 16px; border-radius:100px; cursor:pointer; font-size:0.85rem; }
+  .login-shell{ min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#0F2A5C,#0B7C86); }
+  .login-box{ background:rgba(255,255,255,0.08); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:40px; width:100%; max-width:380px; box-shadow:0 30px 80px rgba(0,0,0,0.3);}
+  .login-box h2{ color:#fff; font-size:1.4rem; margin-bottom:6px; }
+  .login-box p.sub{ color:rgba(255,255,255,0.65); font-size:0.85rem; margin-bottom:24px; }
+  .login-box .field label{ color:rgba(255,255,255,0.85); }
+  .login-box .field input{ background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:#fff; }
+  .login-error{ background:rgba(220,60,60,0.2); border:1px solid #dc6a6a; color:#ffc9c9; padding:10px 12px; border-radius:10px; font-size:0.85rem; margin-bottom:16px; display:none; }
+  .admin-body{ max-width:1140px; margin:0 auto; padding:32px 24px; }
+  .admin-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+  .stat-card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 8px 20px rgba(16,35,63,0.06);}
+  .stat-card .n{ font-family:'Archivo'; font-size:1.8rem; font-weight:800; background:linear-gradient(120deg,var(--blue),var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .stat-card .l{ font-size:0.78rem; color:var(--slate); font-family:'IBM Plex Mono'; }
+  table.requests{ width:100%; border-collapse:collapse; background:var(--card); border-radius:16px; overflow:hidden; border:1px solid var(--line); box-shadow:0 8px 20px rgba(16,35,63,0.06);}
+  table.requests th{ text-align:left; font-family:'IBM Plex Mono'; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--teal); background:var(--bg); padding:12px 14px; border-bottom:1px solid var(--line); }
+  table.requests td{ padding:14px; font-size:0.86rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.requests tr:last-child td{ border-bottom:none; }
+  table.requests tr:hover{ background:rgba(43,110,242,0.03); }
+  .status-pending{ background:rgba(255,165,62,0.15); color:#a8600e; }
+  .status-progress{ background:rgba(43,110,242,0.12); color:#1c4fb0; }
+  .status-completed{ background:rgba(27,170,107,0.12); color:#128f57; }
+  .status-pill{ display:inline-block; padding:4px 10px; border-radius:100px; font-size:0.72rem; font-weight:600; font-family:'IBM Plex Mono'; }
+  select.status-select{ font-family:'IBM Plex Mono'; font-size:0.75rem; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); }
+  .empty-state{ text-align:center; padding:60px 20px; color:var(--slate); }
+  .del-btn{ background:none; border:none; color:#c23c3c; cursor:pointer; font-size:0.78rem; font-family:'IBM Plex Mono'; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .ticket{ grid-template-columns:1fr; }
+    .services-grid{ grid-template-columns:1fr 1fr; }
+    .why-grid{ grid-template-columns:1fr; }
+    .reviews-grid{ grid-template-columns:1fr; }
+    .booking-wrap{ grid-template-columns:1fr; }
+    .admin-stats{ grid-template-columns:1fr 1fr; }
+    table.requests{ display:block; overflow-x:auto; }
+  }
+  @media (max-width:500px){
+    .services-grid{ grid-template-columns:1fr; }
+    .field-row{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PUBLIC SITE ============ -->
+<div id="public-view">
+
+<header class="site">
+  <div class="navbar">
+    <div class="brand"><span class="brand-mark">NP</span> Nasir Plumber</div>
+    <input type="checkbox" id="menuToggle" class="menu-toggle-input">
+    <nav class="links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#booking">Booking</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#" id="adminEnter">Admin</a>
+      <a href="#booking" class="nav-cta">Book a Job</a>
+    </nav>
+    <label for="menuToggle" class="menu-btn" aria-label="Open menu"></label>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <span class="blob blob1"></span>
+  <span class="blob blob2"></span>
+  <span class="blob blob3"></span>
+  <span class="blob blob4"></span>
+  <span class="blob blob5"></span>
+  <span class="blob blob6"></span>
+  <div class="ticket">
+    <div>
+      <span class="badge-open">OPEN TODAY · 10 AM – 10 PM</span>
+      <h1>Mumbai's trusted plumber, <span>fixed fast, priced fair.</span></h1>
+      <p class="lead">Leak detection, repairs, and installations across Jogeshwari West and nearby — rated 4.9 out of 5 by 261 customers for reliable, reasonably priced work.</p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn btn-primary">Book a service →</a>
+        <a href="tel:+919172661911" class="btn btn-outline">Call 091726 61911</a>
+      </div>
+    </div>
+    <div class="rating-card" id="ratingCard">
+      <div class="rating-top">
+        <span class="rating-num">4.9</span>
+        <span class="stars">★★★★★</span>
+      </div>
+      <div class="rating-sub">261 Google reviews</div>
+      <div class="rating-bars">
+        <div class="bar-row"><span>5</span><div class="track"><div class="fill" style="width:92%"></div></div></div>
+        <div class="bar-row"><span>4</span><div class="track"><div class="fill" style="width:6%"></div></div></div>
+        <div class="bar-row"><span>3</span><div class="track"><div class="fill" style="width:1%"></div></div></div>
+        <div class="bar-row"><span>2</span><div class="track"><div class="fill" style="width:0.5%"></div></div></div>
+        <div class="bar-row"><span>1</span><div class="track"><div class="fill" style="width:0.5%"></div></div></div>
+      </div>
+      <p class="rating-quote">"Prompt service, reasonable charges, experienced."</p>
+      <div class="rating-contact">
+        <div><strong>Address:</strong> 40012, near Ragwendra Mandir, Gulshan Nagar, Oshiwara, Jogeshwari West, Mumbai, Maharashtra 400102</div>
+        <div><strong>Phone:</strong> 091726 61911</div>
+        <div><strong>Hours:</strong> 10 AM – 10 PM, every day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING moved to top ===== -->
+<section class="section booking-section" id="booking">
+  <div class="wrap">
+    <div class="booking-wrap">
+      <div class="booking-info">
+        <span class="eyebrow">Book a job</span>
+        <h2>Tell us what's wrong, we'll take it from there</h2>
+        <p>Fill in the details below and we'll get back to you to confirm timing. For urgent leaks or flooding, call us directly.</p>
+        <div class="info-line"><span class="k">ADDRESS</span><span>40012, near Ragwendra Mandir, Gulshan Nagar, Oshiwara, Jogeshwari West, Mumbai, Maharashtra 400102</span></div>
+        <div class="info-line"><span class="k">PHONE</span><span>091726 61911</span></div>
+        <div class="info-line"><span class="k">HOURS</span><span>10 AM – 10 PM, every day</span></div>
+        <div class="info-line"><span class="k">RATING</span><span>4.9 out of 5 · 261 Google reviews</span></div>
+      </div>
+
+      <form class="booking-form" id="bookingForm">
+        <div class="field">
+          <label for="bName">Full name</label>
+          <input type="text" id="bName" required placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="bPhone">Phone number</label>
+          <input type="tel" id="bPhone" required placeholder="10-digit mobile number">
+        </div>
+        <div class="field">
+          <label for="bAddress">Address</label>
+          <input type="text" id="bAddress" required placeholder="Flat / building, street, area">
+        </div>
+        <div class="field">
+          <label for="bService">Service needed</label>
+          <select id="bService" required>
+            <option value="" disabled selected>Select a service</option>
+            <option>Leak detection / repair</option>
+            <option>Pipe repair</option>
+            <option>Tap installation / repair</option>
+            <option>Shower installation</option>
+            <option>Toilet installation / repair</option>
+            <option>Water heater installation</option>
+            <option>Drain cleaning</option>
+            <option>Sewer cleaning / repair</option>
+            <option>Outdoor plumbing repair</option>
+            <option>Sump pump installation</option>
+            <option>Water tank installation</option>
+            <option>Pool plumbing repair</option>
+            <option>Other / not sure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bDesc">Describe the problem</label>
+          <textarea id="bDesc" required placeholder="What's happening? e.g. tap has been dripping continuously for 2 days"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Submit request</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we fix</span>
+      <h2>Full-service plumbing, one call away</h2>
+      <p>From a dripping tap to a full sewer line, every job is handled by an experienced hand — no task too small, no emergency too late.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <div class="service-cell tilt-card"><div class="fit">01</div><h3>Leak Detection & Repair</h3><p>Pinpointing hidden leaks before they become a bigger problem.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">02</div><h3>Pipe Repair</h3><p>Fixing burst, corroded, or leaking pipework indoors and out.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">03</div><h3>Tap Installation & Repair</h3><p>New fittings or fixing drips and low pressure.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">04</div><h3>Shower Installation</h3><p>Full shower fitting and plumbing connections.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">05</div><h3>Toilet Installation & Repair</h3><p>New installs, flush issues, and leak fixes.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">06</div><h3>Water Heater Installation</h3><p>Safe, correct installation for reliable hot water.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">07</div><h3>Drain Cleaning</h3><p>Clearing clogged and slow-running drains.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">08</div><h3>Sewer Cleaning & Repair</h3><p>Line clearing and repair for sewer backups.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">09</div><h3>Outdoor Plumbing Repair</h3><p>Exterior lines, taps, and fittings sorted.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">10</div><h3>Sump Pump Installation</h3><p>Installing pumps to keep water away.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">11</div><h3>Water Tank Installation</h3><p>Overhead and underground tank setup.</p></div>
+      <div class="service-cell tilt-card"><div class="fit">12</div><h3>Pool Plumbing Repair</h3><p>Circulation and fitting repairs for pools.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="why-grid" id="whyGrid">
+      <div class="why-card tilt-card"><div class="num">// 10–10</div><h3>Open daily, 10 AM – 10 PM</h3><p>Book any time during the day and we'll confirm a slot fast.</p></div>
+      <div class="why-card tilt-card"><div class="num">// 261</div><h3>Proven track record</h3><p>4.9-star average across 261 verified Google reviews.</p></div>
+      <div class="why-card tilt-card"><div class="num">// ₹</div><h3>Fair, upfront pricing</h3><p>Reasonable charges quoted before work begins — no surprises.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews-band" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:#8FE8E0;">Customers say</span>
+      <h2 style="color:#fff;">261 reviews, 4.9 average</h2>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid">
+      <div class="review-card tilt-card"><div class="stars">★★★★★</div><p>"Prompt service, reasonable charges, experienced."</p></div>
+      <div class="review-card tilt-card"><div class="stars">★★★★★</div><p>"Good service, reasonable and reliable."</p></div>
+      <div class="review-card tilt-card"><div class="stars">★★★★★</div><p>"Very effective and fairly priced. Fully recommended."</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>© <span id="year"></span> Nasir Plumber · Jogeshwari West, Mumbai · Open 10 AM – 10 PM</div>
+  </div>
+</footer>
+
+</div>
+
+<!-- ============ ADMIN LOGIN ============ -->
+<div id="admin-login-view" style="display:none;">
+  <div class="login-shell">
+    <div class="login-box">
+      <h2>Admin dashboard</h2>
+      <p class="sub">Sign in to view customer requests.</p>
+      <div class="login-error" id="loginError">Incorrect username or password.</div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Log in</button>
+      </form>
+      <p class="sub" style="margin-top:18px; margin-bottom:0;"><a href="#" id="backToSite" style="color:rgba(255,255,255,0.6); border-bottom:1px dotted rgba(255,255,255,0.3);">← Back to site</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div id="admin-view">
+  <div class="admin-topbar">
+    <div class="brand">Nasir Plumber — Admin</div>
+    <button id="logoutBtn">Log out</button>
+  </div>
+  <div class="admin-body">
+    <div class="admin-stats">
+      <div class="stat-card"><div class="n" id="statTotal">0</div><div class="l">TOTAL REQUESTS</div></div>
+      <div class="stat-card"><div class="n" id="statPending">0</div><div class="l">PENDING</div></div>
+      <div class="stat-card"><div class="n" id="statProgress">0</div><div class="l">IN PROGRESS</div></div>
+      <div class="stat-card"><div class="n" id="statDone">0</div><div class="l">COMPLETED</div></div>
+    </div>
+    <table class="requests" id="requestsTable">
+      <thead>
+        <tr>
+          <th>Submitted</th><th>Name</th><th>Phone</th><th>Address</th><th>Service</th><th>Description</th><th>Status</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="requestsBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none;">No booking requests yet. New submissions from the site will appear here.</div>
+  </div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- view switching ---------- */
+const publicView = document.getElementById('public-view');
+const adminLoginView = document.getElementById('admin-login-view');
+const adminView = document.getElementById('admin-view');
+
+function showPublic(){ publicView.style.display='block'; adminLoginView.style.display='none'; adminView.style.display='none'; }
+function showLogin(){ publicView.style.display='none'; adminLoginView.style.display='block'; adminView.style.display='none'; document.getElementById('loginError').style.display='none'; }
+function showAdmin(){ publicView.style.display='none'; adminLoginView.style.display='none'; adminView.style.display='block'; renderRequests(); }
+
+document.getElementById('adminEnter').addEventListener('click', (e)=>{ e.preventDefault(); showLogin(); });
+document.getElementById('backToSite').addEventListener('click', (e)=>{ e.preventDefault(); showPublic(); });
+document.getElementById('logoutBtn').addEventListener('click', ()=>{ showPublic(); });
+
+/* ---------- login ---------- */
+const ADMIN_USER = 'plumber321';
+const ADMIN_PASS = 'plumber321';
+
+document.getElementById('loginForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginError');
+  if(u === ADMIN_USER && p === ADMIN_PASS){
+    err.style.display='none';
+    document.getElementById('loginForm').reset();
+    showAdmin();
+  } else {
+    err.style.display='block';
+  }
+});
+
+/* ---------- storage helpers (plain browser localStorage — works on any host, no external dependency) ---------- */
+async function getRequests(){
+  try{
+    const raw = localStorage.getItem('np_bookings');
+    return raw ? JSON.parse(raw) : [];
+  }catch(e){
+    return [];
+  }
+}
+async function saveRequests(list){
+  try{
+    localStorage.setItem('np_bookings', JSON.stringify(list));
+  }catch(e){
+    console.error('Storage error', e);
+  }
+}
+
+/* ---------- booking form ---------- */
+document.getElementById('bookingForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const msg = document.getElementById('formMsg');
+  const entry = {
+    id: 'bk_' + Date.now(),
+    submitted: new Date().toISOString(),
+    name: document.getElementById('bName').value.trim(),
+    phone: document.getElementById('bPhone').value.trim(),
+    address: document.getElementById('bAddress').value.trim(),
+    service: document.getElementById('bService').value,
+    description: document.getElementById('bDesc').value.trim(),
+    status: 'Pending'
+  };
+  if(!entry.name || !entry.phone || !entry.address || !entry.service || !entry.description){
+    msg.className = 'form-msg err';
+    msg.textContent = 'Please fill in all fields.';
+    return;
+  }
+  msg.className = 'form-msg';
+  msg.textContent = 'Submitting...';
+  msg.style.display='block';
+  try{
+    const list = await getRequests();
+    list.unshift(entry);
+    await saveRequests(list);
+    msg.className = 'form-msg ok';
+    msg.textContent = 'Request received! We\'ll call you shortly to confirm timing.';
+    document.getElementById('bookingForm').reset();
+  }catch(err){
+    msg.className = 'form-msg err';
+    msg.textContent = 'Something went wrong. Please call 091726 61911 directly.';
+  }
+});
+
+/* ---------- admin rendering ---------- */
+function fmtDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-IN', {day:'2-digit', month:'short'}) + ' · ' + d.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+}
+
+async function renderRequests(){
+  const list = await getRequests();
+  const body = document.getElementById('requestsBody');
+  const empty = document.getElementById('emptyState');
+  const table = document.getElementById('requestsTable');
+
+  document.getElementById('statTotal').textContent = list.length;
+  document.getElementById('statPending').textContent = list.filter(r=>r.status==='Pending').length;
+  document.getElementById('statProgress').textContent = list.filter(r=>r.status==='In Progress').length;
+  document.getElementById('statDone').textContent = list.filter(r=>r.status==='Completed').length;
+
+  if(list.length === 0){
+    table.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+  table.style.display = 'table';
+  empty.style.display = 'none';
+
+  body.innerHTML = list.map(r => `
+    <tr>
+      <td class="mono" style="white-space:nowrap; font-size:0.78rem;">${fmtDate(r.submitted)}</td>
+      <td>${escapeHtml(r.name)}</td>
+      <td>${escapeHtml(r.phone)}</td>
+      <td style="max-width:180px;">${escapeHtml(r.address)}</td>
+      <td>${escapeHtml(r.service)}</td>
+      <td style="max-width:220px;">${escapeHtml(r.description)}</td>
+      <td>
+        <select class="status-select" data-id="${r.id}">
+          <option ${r.status==='Pending'?'selected':''}>Pending</option>
+          <option ${r.status==='In Progress'?'selected':''}>In Progress</option>
+          <option ${r.status==='Completed'?'selected':''}>Completed</option>
+        </select>
+      </td>
+      <td><button class="del-btn" data-id="${r.id}">Delete</button></td>
+    </tr>
+  `).join('');
+
+  body.querySelectorAll('.status-select').forEach(sel=>{
+    sel.addEventListener('change', async (e)=>{
+      const list = await getRequests();
+      const item = list.find(r=>r.id === e.target.dataset.id);
+      if(item){ item.status = e.target.value; await saveRequests(list); renderRequests(); }
+    });
+  });
+  body.querySelectorAll('.del-btn').forEach(btn=>{
+    btn.addEventListener('click', async (e)=>{
+      const list = await getRequests();
+      const filtered = list.filter(r=>r.id !== e.target.dataset.id);
+      await saveRequests(filtered);
+      renderRequests();
+    });
+  });
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+
+/* ---------- 3D tilt on mouse move ---------- */
+function attachTilt(el, maxTilt){
+  el.style.transformStyle = 'preserve-3d';
+  el.addEventListener('mousemove', (e)=>{
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transition = 'none';
+    el.style.transform = `perspective(700px) rotateX(${(-y*maxTilt).toFixed(2)}deg) rotateY(${(x*maxTilt).toFixed(2)}deg) translateY(-8px) translateZ(20px) scale(1.03)`;
+  });
+  el.addEventListener('mouseleave', ()=>{
+    el.style.transition = 'transform .4s ease';
+    el.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0) translateZ(0) scale(1)';
+  });
+}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.tilt-card').forEach(el => attachTilt(el, 18));
+  attachTilt(document.getElementById('ratingCard'), 14);
+
+  /* mouse-parallax on hero blobs for extra depth */
+  const heroEl = document.getElementById('home');
+  const blobs = document.querySelectorAll('.blob');
+  heroEl.addEventListener('mousemove', (e)=>{
+    const r = heroEl.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    blobs.forEach((b,i)=>{
+      const depth = (i+1)*10;
+      b.style.marginLeft = `${(px*depth).toFixed(1)}px`;
+      b.style.marginTop = `${(py*depth).toFixed(1)}px`;
+    });
+  });
+}
+
+/* ---------- mobile menu (auto-close on link tap; menu itself works via pure CSS checkbox) ---------- */
+const menuToggle = document.getElementById('menuToggle');
+if(menuToggle){
+  document.getElementById('navLinks').querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>{
+    menuToggle.checked = false;
+  }));
+}
+
+showPublic();
+</script>
+
+</body>
+</html>
